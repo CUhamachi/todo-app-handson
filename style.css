@@ -1,0 +1,248 @@
+/* =====================
+   リセット・ベース
+   ===================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+/* =====================
+   アプリ全体のレイアウト
+   ===================== */
+.app {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+}
+
+/* =====================
+   ヘッダー
+   ===================== */
+.app-header {
+  background-color: #4a90d9;
+  padding: 24px;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+/* =====================
+   メインコンテンツ
+   ===================== */
+.app-main {
+  padding: 20px;
+}
+
+/* =====================
+   タスク追加フォーム
+   ===================== */
+.task-form {
+  margin-bottom: 16px;
+}
+
+.task-form__inner {
+  display: flex;
+  gap: 8px;
+}
+
+.task-form__input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #d1dae3;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.task-form__input:focus {
+  border-color: #4a90d9;
+}
+
+.task-form__button {
+  padding: 10px 18px;
+  background-color: #4a90d9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.task-form__button:hover {
+  background-color: #357abd;
+}
+
+/* =====================
+   フィルタータブ
+   ===================== */
+.task-filter {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e8edf2;
+  padding-bottom: 12px;
+}
+
+.task-filter__tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  text-decoration: none;
+  color: #667;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.task-filter__tab:hover {
+  background-color: #f0f4f8;
+  color: #4a90d9;
+}
+
+.task-filter__tab.is-active {
+  background-color: #4a90d9;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* =====================
+   タスク一覧
+   ===================== */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =====================
+   タスクアイテム
+   ===================== */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e8edf2;
+  background-color: #fafbfc;
+  transition: background-color 0.2s;
+}
+
+.task-item:hover {
+  background-color: #f0f4f8;
+}
+
+/* チェックボックスを非表示にしてカスタムUIを使う */
+.task-item__checkbox {
+  display: none;
+}
+
+.task-item__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  cursor: pointer;
+}
+
+/* カスタムチェックボックス（未チェック） */
+.task-item__check-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid #b0bec5;
+  border-radius: 50%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* チェック済みのスタイル */
+.task-item__checkbox:checked + .task-item__check-icon {
+  background-color: #4a90d9;
+  border-color: #4a90d9;
+}
+
+.task-item__checkbox:checked + .task-item__check-icon::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+/* チェック済みのテキスト */
+.task-item__checkbox:checked ~ .task-item__text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-item__text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* 削除ボタン */
+.task-item__delete {
+  background: none;
+  border: none;
+  color: #c0c8d0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.task-item__delete:hover {
+  color: #e05454;
+  background-color: #fdecea;
+}
+
+/* =====================
+   フッター
+   ===================== */
+.app-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #e8edf2;
+  background-color: #fafbfc;
+}
+
+.app-footer__count {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.app-footer__count strong {
+  color: #4a90d9;
+  font-weight: 700;
+}

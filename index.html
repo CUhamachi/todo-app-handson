@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOアプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">TODO リスト</h1>
+    </header>
+
+    <main class="app-main">
+      <!-- タスク追加フォーム -->
+      <section class="task-form">
+        <form class="task-form__inner" action="#" method="get">
+          <input
+            class="task-form__input"
+            type="text"
+            name="task"
+            placeholder="新しいタスクを入力..."
+            aria-label="新しいタスク"
+          >
+          <button class="task-form__button" type="submit">追加</button>
+        </form>
+      </section>
+
+      <!-- フィルタータブ -->
+      <nav class="task-filter" aria-label="タスクの絞り込み">
+        <a class="task-filter__tab is-active" href="#">すべて</a>
+        <a class="task-filter__tab" href="#">未完了</a>
+        <a class="task-filter__tab" href="#">完了済み</a>
+      </nav>
+
+      <!-- タスク一覧 -->
+      <section class="task-list-section">
+        <ul class="task-list">
+          <!-- 未完了のタスク -->
+          <li class="task-item">
+            <label class="task-item__label">
+              <input class="task-item__checkbox" type="checkbox">
+              <span class="task-item__check-icon" aria-hidden="true"></span>
+              <span class="task-item__text">牛乳を買う</span>
+            </label>
+            <button class="task-item__delete" type="button" aria-label="削除">✕</button>
+          </li>
+
+          <li class="task-item">
+            <label class="task-item__label">
+              <input class="task-item__checkbox" type="checkbox">
+              <span class="task-item__check-icon" aria-hidden="true"></span>
+              <span class="task-item__text">レポートを提出する</span>
+            </label>
+            <button class="task-item__delete" type="button" aria-label="削除">✕</button>
+          </li>
+
+          <!-- 完了済みのタスク -->
+          <li class="task-item">
+            <label class="task-item__label">
+              <input class="task-item__checkbox" type="checkbox" checked>
+              <span class="task-item__check-icon" aria-hidden="true"></span>
+              <span class="task-item__text">メールを返信する</span>
+            </label>
+            <button class="task-item__delete" type="button" aria-label="削除">✕</button>
+          </li>
+
+          <li class="task-item">
+            <label class="task-item__label">
+              <input class="task-item__checkbox" type="checkbox">
+              <span class="task-item__check-icon" aria-hidden="true"></span>
+              <span class="task-item__text">プレゼンの資料を作る</span>
+            </label>
+            <button class="task-item__delete" type="button" aria-label="削除">✕</button>
+          </li>
+
+          <li class="task-item">
+            <label class="task-item__label">
+              <input class="task-item__checkbox" type="checkbox" checked>
+              <span class="task-item__check-icon" aria-hidden="true"></span>
+              <span class="task-item__text">図書館に本を返す</span>
+            </label>
+            <button class="task-item__delete" type="button" aria-label="削除">✕</button>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="app-footer__count">残り <strong>3</strong> 件</p>
+    </footer>
+  </div>
+</body>
+</html>
